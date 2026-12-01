@@ -1,0 +1,25 @@
+.work {
+  background: var(--card);
+  overflow: hidden;
+}
+.work__scroller {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  padding: 0 var(--gutter) 20px;
+  margin: 0 calc(var(--gutter) * -1);
+  scrollbar-color: var(--primary) transparent;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.work__card {
+  flex: 0 0 min(78vw, 400px);
+  scroll-snap-align: start;
+}
+@media (max-width: 600px) {
+  .work__card {
+    flex-basis: 82vw;
+  }
+}

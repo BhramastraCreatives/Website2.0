@@ -1,0 +1,36 @@
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: block;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  color: var(--text);
+}
+.logo small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.5rem;
+  letter-spacing: 0.42em;
+  color: var(--gold);
+}
+
+@media (max-width: 360px) {
+  .logo {
+    gap: 10px;
+    font-size: 0.78rem;
+  }
+  .logo .logo-mark {
+    width: 40px;
+    height: 40px;
+  }
+}

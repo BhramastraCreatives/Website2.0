@@ -1,0 +1,92 @@
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.showcase-card {
+  position: relative;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  padding: 22px;
+}
+.showcase-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 18px;
+}
+.showcase-card h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+.showcase-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Illustrations animate once the card is revealed */
+.showcase-card .chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s ease 0.3s;
+}
+.showcase-card.is-visible .chart-line {
+  stroke-dashoffset: 0;
+}
+.showcase-card .chart-bar {
+  transform-origin: bottom;
+  transform-box: fill-box;
+  transform: scaleY(0);
+  transition: transform 0.9s var(--ease-out);
+}
+.showcase-card.is-visible .chart-bar {
+  transform: scaleY(1);
+}
+.showcase-card .gauge-arc {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s ease 0.3s;
+}
+.showcase-card.is-visible .gauge-arc {
+  stroke-dashoffset: 0.25;
+}
+.float-heart {
+  animation: heart-float 3s ease-in-out infinite;
+}
+@keyframes heart-float {
+  50% { transform: translateY(-8px); }
+}
+
+/* Tablet: three narrow cards become a readable row of two + one */
+@media (max-width: 900px) and (min-width: 701px) {
+  .showcase-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .showcase-card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: center;
+  }
+  .showcase-card:last-child svg {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+  .showcase-card:last-child h3 {
+    align-self: end;
+  }
+  .showcase-card:last-child p {
+    align-self: start;
+  }
+}
+@media (max-width: 700px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-card .chart-line { stroke-dashoffset: 0; }
+  .showcase-card .chart-bar { transform: none; }
+  .showcase-card .gauge-arc { stroke-dashoffset: 0.25; }
+}

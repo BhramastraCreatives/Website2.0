@@ -1,0 +1,79 @@
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.price-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+}
+.price-card--popular {
+  border-color: var(--accent);
+  box-shadow: 0 0 50px rgba(255, 84, 104, 0.25);
+}
+.price-card__badge {
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  background: var(--accent);
+  padding: 3px 12px;
+  font-size: 0.8rem;
+}
+.price-card h3 {
+  font-size: 1.1rem;
+}
+.price-card__price {
+  font: 700 2rem/1 var(--font-head);
+}
+.price-card__price small {
+  font: 400 0.95rem var(--font-body);
+  color: var(--muted);
+}
+.price-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  color: var(--soft);
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  align-content: start;
+}
+.price-card li::before {
+  content: '✓ ';
+  color: var(--accent);
+}
+.pricing__note {
+  margin-top: 26px;
+}
+
+/* Tablet: two cards side by side, the third centred below */
+@media (max-width: 900px) and (min-width: 701px) {
+  .pricing-grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 28px;
+  }
+  .price-card:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 8px);
+    justify-self: center;
+  }
+  .price-card {
+    padding: 28px;
+  }
+}
+@media (max-width: 700px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+  .price-card {
+    padding: 28px 22px;
+  }
+  .price-card__price {
+    font-size: 1.7rem;
+  }
+}

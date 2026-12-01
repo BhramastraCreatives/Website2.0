@@ -1,0 +1,20 @@
+.manifesto__text {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 3.2vw, 2.8rem);
+  line-height: 1.25;
+  max-width: 1050px;
+  margin: 0 0 30px;
+}
+.manifesto__word {
+  opacity: 0.18;
+  transition: opacity 0.5s;
+}
+.manifesto__word.is-lit {
+  opacity: 1;
+}
+@media (max-width: 380px) {
+  .manifesto__text {
+    font-size: 1.15rem;
+  }
+}

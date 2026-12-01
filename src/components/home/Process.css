@@ -1,0 +1,71 @@
+.process {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 50px;
+}
+.process__title {
+  font-size: clamp(1.8rem, 4.4vw, 3.6rem);
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+.process__steps {
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  max-width: 760px;
+  width: 100%;
+}
+.process__step {
+  position: relative;
+  padding: 0 0 56px 40px;
+  border-left: 1px solid var(--line);
+  opacity: 0.35;
+  transition: opacity 0.5s;
+}
+.process__step::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: 0.4s;
+}
+.process__step.is-active {
+  opacity: 1;
+  border-left-color: var(--accent);
+}
+.process__step.is-active::before {
+  background: var(--accent);
+  box-shadow: 0 0 20px var(--accent);
+}
+.process__step h3 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+.process__step p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 480px;
+}
+
+@media (max-width: 820px) {
+  .process {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .process__title {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .process__step {
+    padding: 0 0 44px 28px;
+  }
+  .process__step h3 {
+    font-size: 1.25rem;
+  }
+}

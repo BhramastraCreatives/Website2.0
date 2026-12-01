@@ -1,0 +1,104 @@
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.service-card {
+  position: relative;
+  min-height: 380px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.service-card.reveal {
+  transition: opacity 0.9s, transform 0.9s, border-color 0.3s;
+}
+/* Staggered reveal across the grid */
+.services-grid .service-card:nth-child(2n) {
+  transition-delay: 0.1s;
+}
+.services-grid .service-card:nth-child(3n) {
+  transition-delay: 0.2s;
+}
+
+/* Dark gradient over the artwork keeps the text readable */
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(6, 8, 18, 0.95) 10%, rgba(67, 56, 202, 0.35));
+  transition: background 0.4s;
+}
+/* Cursor spotlight */
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 84, 104, 0.2), transparent 60%);
+}
+.service-card:hover {
+  border-color: var(--accent);
+}
+.service-card:hover::before {
+  background: linear-gradient(to top, rgba(6, 8, 18, 0.92) 5%, rgba(67, 56, 202, 0.7));
+}
+.service-card:hover::after {
+  opacity: 1;
+}
+.service-card > *:not(.art) {
+  position: relative;
+  z-index: 2;
+}
+.service-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+.service-card p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+  max-width: 300px;
+}
+.service-card .service-card__arrow {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  z-index: 2;
+  font-size: 1.6rem;
+  color: var(--text);
+  opacity: 0;
+  transform: translate(-8px, 8px);
+  transition: 0.3s;
+}
+.service-card:hover .service-card__arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .service-card {
+    min-height: 320px;
+  }
+}
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-card {
+    min-height: 260px;
+    padding: 22px;
+  }
+}

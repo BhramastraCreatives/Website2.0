@@ -1,0 +1,52 @@
+.order-summary__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+}
+.order-summary__line b {
+  white-space: nowrap;
+}
+.order-summary__line--total {
+  font-size: 1.2rem;
+  color: var(--text);
+  border: 0;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.steps [aria-current='step'] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.option {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  margin-bottom: 12px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+}
+.option input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--accent);
+}
+.option:has(input:checked) {
+  border-color: rgba(255, 84, 104, 0.6);
+}

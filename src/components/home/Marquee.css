@@ -1,0 +1,29 @@
+.marquee {
+  background: linear-gradient(90deg, #1a1a5e, #3a35c8, #1a1a5e);
+  color: var(--text);
+  border-block: 1px solid rgba(255, 84, 104, 0.5);
+  padding: 18px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee__track {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  animation: marquee 26s linear infinite;
+}
+.marquee__track span {
+  margin: 0 26px;
+}
+@media (max-width: 600px) {
+  .marquee {
+    padding: 14px 0;
+  }
+  .marquee__track {
+    font-size: 0.9rem;
+  }
+  .marquee__track span {
+    margin: 0 18px;
+  }
+}

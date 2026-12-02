@@ -127,8 +127,6 @@
   .footer__social a {
     font-size: 0.8rem;
   }
-  /* Room for the floating chat button beneath the copyright line */
-  .footer__bottom {
-    padding-bottom: 96px;
-  }
+  /* When the Lily chat is switched back on, give the floating chat button room
+     beneath the copyright line with: .footer__bottom { padding-bottom: 96px; } */
 }

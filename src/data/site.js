@@ -5,10 +5,9 @@ export const SITE = {
   name: 'BHRAMASTRA CREATIVE’S',
   shortName: 'Bhramastra Creative’s',
   tagline: 'We build brands that command attention and convert it into growth.',
-  email: 'hello@bhramastra.com',
-  // TODO: replace the placeholder phone number with the real one.
-  phoneDisplay: '+91 00000 00000',
-  phoneHref: 'tel:+910000000000',
+  email: 'hellobhramastra@gmail.com',
+  phoneDisplay: '+91 81122 05757',
+  phoneHref: 'tel:+918112205757',
   year: 2026,
 };
 

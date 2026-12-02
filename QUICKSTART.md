@@ -60,6 +60,7 @@ Upload the **contents** of `dist/` to any static host (Netlify, Vercel, Cloudfla
 | `npm run dev` | Start the dev server (port 5173) |
 | `npm run build` | Build for production into `dist/` |
 | `npm run preview` | Serve the production build (port 4173) |
+| `npm run push` | Commit all changes and push to GitHub, which redeploys the live site. Add a message with `npm run push -- "Update prices"` |
 
 ## Pages
 

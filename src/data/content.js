@@ -8,6 +8,7 @@ export const MANIFESTO = {
   signature: '— the Bhramastra way',
 };
 
+// Not shown for now (the Stats section is hidden on the home page).
 export const STATS = [
   { value: 150, suffix: '+', label: 'Campaigns launched' },
   { value: 10, suffix: 'M+', label: 'Audience reached' },
@@ -65,7 +66,14 @@ export const SERVICE_SHORT_NAMES = [
   'SEO & Growth',
 ];
 
+// Shown on the Work page.
 export const PROJECTS = [
+  { name: 'TheChessNook', tags: 'Chess · Content', result: '40K+ views', art: 4 },
+];
+
+// Earlier sample case studies, kept for later. To restore them, add these
+// entries back into PROJECTS.
+export const SAMPLE_PROJECTS = [
   { name: 'Noor Atelier', tags: 'Fashion · Social', result: '+240% reach', art: 2 },
   { name: 'Apex Academy', tags: 'Education · Performance', result: '4.1x ROAS', art: 3 },
   { name: 'Skyline Estates', tags: 'Real estate · Branding', result: '+90 leads / mo', art: 1 },

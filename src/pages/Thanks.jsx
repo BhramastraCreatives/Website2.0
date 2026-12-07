@@ -11,7 +11,6 @@ export default function Thanks() {
   return (
     <PageShell
       id="page-thanks"
-      metaTitle="Order confirmed"
       before={<CheckoutSteps current={2} />}
       title={<>Thank you, <span className="text-accent">{name || 'there'}</span></>}
       lead={<>Your order <b>{id}</b> is confirmed. Here is what happens next.</>}
@@ -25,7 +24,7 @@ export default function Thanks() {
         ))}
       </div>
       <div className="button-row thanks__actions">
-        <Link className="btn" to="/contact">
+        <Link className="btn" to="/contact/">
           Book your kick-off call
         </Link>
         <Link className="btn btn--ghost" to="/">

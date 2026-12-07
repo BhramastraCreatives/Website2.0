@@ -2,24 +2,34 @@
   background: var(--card);
   overflow: hidden;
 }
-.work__scroller {
-  display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
-  padding: 0 var(--gutter) 20px;
-  margin: 0 calc(var(--gutter) * -1);
-  scrollbar-color: var(--primary) transparent;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
+.work__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 80px;
+  align-items: center;
+}
+.work__copy h2 {
+  font-size: clamp(1.8rem, 5.2vw, 4.6rem);
+  margin-bottom: 24px;
+}
+.work__copy p {
+  margin: 0 0 24px;
+  max-width: 64ch;
+  font-size: 1.1rem;
+  color: var(--soft);
+}
+.work__cards {
+  display: grid;
+  gap: 16px;
 }
 .work__card {
-  flex: 0 0 min(78vw, 400px);
-  scroll-snap-align: start;
+  height: 400px;
 }
-@media (max-width: 600px) {
+@media (max-width: 900px) {
+  .work__grid {
+    grid-template-columns: 1fr;
+  }
   .work__card {
-    flex-basis: 82vw;
+    height: 340px;
   }
 }

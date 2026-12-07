@@ -24,7 +24,7 @@ export default function Checkout() {
       return setError({ field: 'phone', message: 'Enter a phone number with at least 10 digits.' });
     setError({ field: '', message: '' });
     submitDetails(values.name);
-    navigate('/payment');
+    navigate('/payment/');
   };
 
   const invalid = (f) => (error.field === f ? 'true' : undefined);
@@ -32,7 +32,6 @@ export default function Checkout() {
   return (
     <PageShell
       id="page-checkout"
-      metaTitle="Secure checkout"
       before={<CheckoutSteps current={0} />}
       title={<>Secure <span className="text-accent">checkout</span></>}
     >

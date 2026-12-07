@@ -18,6 +18,20 @@ export default function SvgDefs() {
           <stop offset="0" stopColor="#4338ca" />
           <stop offset="1" stopColor="#ff5468" />
         </linearGradient>
+        {/* Brighter versions of the petal fills, shown as the hero lotus blooms */}
+        <linearGradient id="bc-petal-bright" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#4b44d6" />
+          <stop offset="1" stopColor="#b9b4ff" />
+        </linearGradient>
+        <linearGradient id="bc-petal-hot-bright" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#6d5df5" />
+          <stop offset=".6" stopColor="#ff6b7f" />
+          <stop offset="1" stopColor="#ffc4cc" />
+        </linearGradient>
+        <linearGradient id="bc-petal-core-bright" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#ff5468" />
+          <stop offset="1" stopColor="#ffe1e5" />
+        </linearGradient>
         <path id="bc-petal-path" d={PETAL_PATH} />
         <symbol id="bc-logo" viewBox="0 0 64 64">
           <circle cx="32" cy="32" r="29.5" fill="#070a1a" stroke="url(#bc-shine)" strokeWidth="2" />

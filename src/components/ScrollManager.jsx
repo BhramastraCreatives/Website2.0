@@ -2,13 +2,12 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { scrollToId } from '../utils/scroll';
 
-// On every navigation: jump to ?section=<id> if given, otherwise to the top.
-// Mirrors the original site's hash routing behaviour.
+// On every navigation: jump to ?section=<id> or #<id> if given, otherwise to the top.
 export default function ScrollManager() {
-  const { key, search } = useLocation();
+  const { key, search, hash } = useLocation();
 
   useEffect(() => {
-    const section = new URLSearchParams(search).get('section');
+    const section = new URLSearchParams(search).get('section') || decodeURIComponent(hash.slice(1));
     if (!section) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return undefined;
@@ -22,7 +21,7 @@ export default function ScrollManager() {
     };
     timer = setTimeout(attempt, 0);
     return () => clearTimeout(timer);
-  }, [key, search]);
+  }, [key, search, hash]);
 
   return null;
 }

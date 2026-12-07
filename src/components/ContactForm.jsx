@@ -1,20 +1,22 @@
 import { useState } from 'react';
 import { SERVICE_SHORT_NAMES } from '../data/content';
 import { isEmail } from '../utils/validation';
+import { sendEnquiry } from '../utils/enquiry';
+import { SITE } from '../data/site';
 
 const EMPTY = { name: '', email: '', service: '', message: '' };
 
-// Footer enquiry form. Validates on submit and shows a thank-you message.
-// Note: like the original, it does not send data anywhere yet — connect it to
-// your form service or CRM in handleSubmit (see README).
+// Footer enquiry form. Validates on submit, then delivers the enquiry through
+// utils/enquiry.js (a form service if configured, otherwise the visitor's email app).
 export default function ContactForm() {
   const [values, setValues] = useState(EMPTY);
   const [error, setError] = useState({ field: '', message: '' });
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(''); // '', 'sent' or 'email'
+  const [sending, setSending] = useState(false);
 
   const update = (e) => {
     setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
-    setSent(false);
+    setSent('');
   };
 
   const handleSubmit = (e) => {
@@ -23,8 +25,19 @@ export default function ContactForm() {
     if (!isEmail(values.email)) return setError({ field: 'email', message: 'Enter a valid email address.' });
     if (!values.service) return setError({ field: 'service', message: 'Choose a service.' });
     setError({ field: '', message: '' });
-    setSent(true);
-    setValues(EMPTY);
+    setSending(true);
+    sendEnquiry(`Enquiry: ${values.service}`, {
+      Name: values.name,
+      Email: values.email,
+      Service: values.service,
+      Message: values.message,
+    })
+      .then((how) => {
+        setSent(how);
+        if (how === 'sent') setValues(EMPTY);
+      })
+      .catch(() => setError({ field: '', message: `We couldn’t send your message. Please email ${SITE.email}.` }))
+      .finally(() => setSending(false));
   };
 
   const invalid = (field) => (error.field === field ? 'true' : undefined);
@@ -78,12 +91,18 @@ export default function ContactForm() {
       <div className="form-error" role="alert">
         {error.message}
       </div>
-      <button className="btn" type="submit">
-        Send enquiry
+      <button className="btn" type="submit" disabled={sending} aria-busy={sending || undefined}>
+        {sending ? 'Sending…' : 'Send enquiry'}
       </button>
-      {sent && (
+      {sent === 'sent' && (
         <div className="form-success" role="status">
           Thanks. We’ll reply within one working day.
+        </div>
+      )}
+      {sent === 'email' && (
+        <div className="form-success" role="status">
+          Your email app should open with your message ready. Press send and we’ll reply within one working day. If
+          nothing opened, email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </div>
       )}
     </form>

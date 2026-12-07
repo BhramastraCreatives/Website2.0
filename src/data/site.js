@@ -3,6 +3,8 @@
 
 export const SITE = {
   name: 'BHRAMASTRA CREATIVE’S',
+  // Canonical address (no trailing slash). Used for canonical URLs, the sitemap and social cards.
+  url: 'https://www.bhramastracreatives.com',
   shortName: 'Bhramastra Creative’s',
   tagline: 'We build brands that command attention and convert it into growth.',
   email: 'hellobhramastra@gmail.com',
@@ -20,12 +22,13 @@ export const SOCIALS = [
   { label: 'X', url: '' },
 ];
 
-// Main navigation. `to` is a router path.
+// Main navigation. `to` is a router path. Paths end in "/" to match the
+// prerendered folders (about/index.html), which GitHub Pages serves at /about/.
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Work', to: '/work' },
-  { label: 'Pricing', to: '/pricing' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'About', to: '/about/' },
+  { label: 'Services', to: '/services/' },
+  { label: 'Work', to: '/work/' },
+  { label: 'Pricing', to: '/pricing/' },
+  { label: 'Contact', to: '/contact/' },
 ];

@@ -12,15 +12,12 @@ export default function Pricing() {
 
   const choose = (id) => {
     choosePackage(id);
-    navigate('/checkout');
+    navigate('/checkout/');
   };
 
   return (
     <PageShell
       id="page-pricing"
-      metaTitle="Packages & pricing"
-      metaDescription="Monthly marketing packages from ₹24,999. No long contracts, and you can upgrade any time."
-      eyebrow="Pricing"
       title={<>Packages &amp; <span className="text-accent">pricing</span></>}
       lead="Choose a monthly package. No long contracts, and you can upgrade any time."
     >
@@ -50,7 +47,7 @@ export default function Pricing() {
         ))}
       </div>
       <p className="note pricing__note">
-        Not sure yet? <Link to="/audit">Get a free marketing audit first.</Link>
+        Not sure yet? <Link to="/audit/">Get a free marketing audit first.</Link>
       </p>
     </PageShell>
   );

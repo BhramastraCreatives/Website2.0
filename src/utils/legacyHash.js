@@ -1,27 +1,25 @@
-// The original site used plain hashes such as #page-about, #services and
-// #contact. The React app uses hash routing (#/about). This converts any old
-// link, bookmark or shared URL into the new format before the app starts,
-// so existing navigation paths keep working.
+// Older versions of the site used hash URLs: first plain hashes such as
+// #page-about and #services, then hash routing such as #/about. The site now
+// uses clean URLs (/about/). This turns any old link, bookmark or shared URL
+// into its clean equivalent before the app starts.
 export function legacyHashToRoute(hash) {
-  if (!hash || hash === '#' || hash.startsWith('#/')) return null;
+  if (!hash || hash === '#') return null;
+  if (hash.startsWith('#/')) {
+    const route = hash.slice(1);
+    const [path, search = ''] = route.split('?');
+    const clean = path === '/' ? '/' : `${path.replace(/\/$/, '')}/`;
+    return search ? `${clean}?${search}` : clean;
+  }
   const id = decodeURIComponent(hash.slice(1));
-  if (id.startsWith('page-')) return '/' + id.slice(5);
+  if (id.startsWith('page-')) return `/${id.slice(5)}/`;
   if (id === 'hero' || id === 'home') return '/';
-  return '/?section=' + encodeURIComponent(id);
+  return null; // a normal in-page anchor such as #contact
 }
 
+// Rewrites the address bar if it holds an old-style URL. Returns true if it did.
 export function upgradeLegacyHash() {
   const route = legacyHashToRoute(window.location.hash);
-  if (route) {
-    const { pathname, search } = window.location;
-    window.history.replaceState(null, '', `${pathname}${search}#${route}`);
-  }
-}
-
-// Also catch old-style links followed while the app is running (for example
-// a hard-coded <a href="#services"> in pasted content). This listener is
-// registered before the router's, so the router only ever sees new routes.
-export function watchLegacyHashes() {
-  window.addEventListener('popstate', upgradeLegacyHash);
-  window.addEventListener('hashchange', upgradeLegacyHash);
+  if (!route) return false;
+  window.history.replaceState(null, '', route);
+  return true;
 }

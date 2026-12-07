@@ -33,9 +33,11 @@
 }
 
 .hero__title {
+  margin: 0;
   font-family: var(--font-head);
   font-weight: 700;
   line-height: 1.1;
+  text-transform: uppercase;
 }
 .hero__line1 {
   display: block;
@@ -93,11 +95,20 @@
   to { transform: none; opacity: 1; }
 }
 
+.hero__headline {
+  max-width: 24ch;
+  margin: 34px 0 16px;
+  font: 500 clamp(1.3rem, 2.4vw, 2.05rem)/1.22 var(--font-body);
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--text);
+  text-wrap: balance;
+}
 .hero__lead {
-  max-width: 520px;
-  color: var(--muted);
-  font-size: 1.1rem;
-  margin: 28px 0 34px;
+  max-width: 68ch;
+  color: var(--soft);
+  font-size: 1.08rem;
+  margin: 0 0 34px;
 }
 
 .hero__scroll {
@@ -133,6 +144,7 @@
   aspect-ratio: 1;
   transform: translateY(-50%);
   pointer-events: none;
+  z-index: 3; /* above the full-width title block so the lotus can be hovered; only the lotus takes pointer events */
 }
 .hero__visual svg {
   width: 100%;
@@ -155,6 +167,79 @@
 @keyframes emblem-float {
   from { transform: translateY(-8px) scale(1); }
   to { transform: translateY(10px) scale(1.05); }
+}
+
+/* Interactive lotus. --k is how open it is: 0 closed, a little on hover, 1 in bloom.
+   Every petal reads it, so one variable drives the whole flower. */
+.lotus {
+  --k: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+@media (hover: hover) {
+  .lotus:hover {
+    --k: 0.25;
+  }
+}
+.lotus.is-open {
+  --k: 1;
+}
+.lotus__layer,
+.lotus__petal,
+.lotus__heart {
+  transform-origin: 0 0;
+}
+/* Inner layers close first, then the outer ones */
+.lotus__layer,
+.lotus__petal,
+.lotus__bright,
+.lotus__layer--line {
+  transition: transform 0.7s var(--ease-out), opacity 0.7s var(--ease-out), stroke-opacity 0.7s var(--ease-out);
+  transition-delay: calc((5 - var(--d)) * 40ms);
+}
+.lotus__layer {
+  transform: rotate(calc(var(--k) * var(--twist) * 1deg));
+}
+.lotus__petal {
+  transform: translateY(calc(var(--k) * var(--lift) * -1px)) scale(calc(1 + var(--k) * (var(--grow) - 1)));
+}
+.lotus__bright {
+  stroke: none;
+  opacity: var(--k);
+}
+/* Inner outlines brighten; the outermost ring stays faint so its tips don't spike past the disc */
+.lotus.is-open .lotus__layer--line:not(:first-child) {
+  stroke-opacity: 0.95;
+}
+.lotus__heart {
+  transform: scale(calc(1 + var(--k) * 0.7));
+  transition: transform 0.9s var(--ease-out);
+}
+.lotus__glow {
+  opacity: calc(var(--k) * 0.85);
+  transition: opacity 0.9s var(--ease-out);
+}
+.lotus__focus {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.8;
+  opacity: 0;
+}
+.lotus:focus-visible .lotus__focus {
+  opacity: 1;
+}
+/* Blooming: outer petals unfold first with a slight overshoot, the heart last */
+.lotus.is-open .lotus__layer,
+.lotus.is-open .lotus__petal,
+.lotus.is-open .lotus__bright,
+.lotus.is-open .lotus__layer--line {
+  transition-duration: 1.1s;
+  transition-timing-function: cubic-bezier(0.34, 1.4, 0.5, 1);
+  transition-delay: calc(var(--d) * 70ms);
+}
+.lotus.is-open .lotus__heart {
+  transition-delay: 0.35s;
 }
 
 .hero__orb {
@@ -213,20 +298,6 @@
     align-self: center;
     flex: none;
   }
-  .hero__eyebrow {
-    justify-content: center;
-    white-space: nowrap;
-  }
-  .hero__eyebrow::before,
-  .hero__eyebrow::after {
-    width: 24px;
-  }
-  .hero__eyebrow::after {
-    content: '';
-    height: 1px;
-    flex: none;
-    background: linear-gradient(270deg, var(--accent), transparent);
-  }
   .hero__line1 {
     font-size: 7.8vw;
     white-space: nowrap;
@@ -235,9 +306,13 @@
     white-space: nowrap;
     padding-left: 0.5em; /* balances the trailing letter-spacing */
   }
+  .hero__headline,
   .hero__lead {
     margin-left: auto;
     margin-right: auto;
+  }
+  .hero__headline {
+    margin-top: 26px;
   }
   .hero__actions {
     justify-content: center;

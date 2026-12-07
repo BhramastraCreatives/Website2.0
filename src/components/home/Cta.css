@@ -15,7 +15,21 @@
   position: relative;
   z-index: 2;
   font-size: clamp(1.8rem, 7vw, 6rem);
-  margin-bottom: 40px;
+  margin-bottom: 26px;
+}
+.cta__text {
+  position: relative;
+  z-index: 2;
+  max-width: 52ch;
+  margin: 0 0 44px;
+  color: var(--soft);
+  font-size: 1.1rem;
+}
+.cta__text a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
 }
 .cta__button {
   position: relative;

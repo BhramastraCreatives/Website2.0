@@ -6,5 +6,5 @@ import { useFunnel } from '../context/FunnelContext';
 export default function RequireFunnel({ step, children }) {
   const { pkg, paid } = useFunnel();
   const allowed = step === 'paid' ? paid : Boolean(pkg);
-  return allowed ? children : <Navigate to="/pricing" replace />;
+  return allowed ? children : <Navigate to="/pricing/" replace />;
 }

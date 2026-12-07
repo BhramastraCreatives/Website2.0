@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 
 // Self-hosted fonts (no request to Google Fonts)
 import '@fontsource/syncopate/400.css';
@@ -15,21 +15,35 @@ import './styles/utilities.css';
 
 import { UiProvider } from './context/UiContext';
 import { FunnelProvider } from './context/FunnelContext';
-import { upgradeLegacyHash, watchLegacyHashes } from './utils/legacyHash';
+import { upgradeLegacyHash } from './utils/legacyHash';
 import App from './App';
 
-// Turn old links like #page-pricing or #services into the new routes.
+// Turn old links like #/pricing or #page-pricing into clean URLs (/pricing/).
 upgradeLegacyHash();
-watchLegacyHashes();
 
-createRoot(document.getElementById('root')).render(
+const app = (
   <StrictMode>
-    <HashRouter>
+    <BrowserRouter>
       <UiProvider>
         <FunnelProvider>
           <App />
         </FunnelProvider>
       </UiProvider>
-    </HashRouter>
-  </StrictMode>,
+    </BrowserRouter>
+  </StrictMode>
 );
+
+// Pages are prerendered at build time (scripts/prerender.mjs), so React
+// attaches to the existing HTML when it was rendered for this address.
+// Checkout pages ship an empty shell, and an old hash link lands on HTML for a
+// different page, so those render from scratch.
+const root = document.getElementById('root');
+const { pathname } = window.location;
+const here = pathname.endsWith('/') ? pathname : `${pathname}/`;
+const rendered = root.dataset.route;
+if (root.hasChildNodes() && (rendered === '*' || rendered === here)) {
+  hydrateRoot(root, app);
+} else {
+  root.replaceChildren();
+  createRoot(root).render(app);
+}

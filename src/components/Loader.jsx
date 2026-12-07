@@ -5,7 +5,10 @@ import { LogoMark } from './Logo';
 import './Loader.css';
 
 // Intro screen: counts to 100%, fades out, then tells the app it is ready
-// (the hero title animation waits for this).
+// (the hero title animation waits for this). It plays once per browser
+// session and lasts well under a second; an inline script in index.html adds
+// .intro-seen to <html> on later page loads so it never even paints.
+const SEEN_KEY = 'bc-intro-seen';
 export default function Loader() {
   const { setReady } = useUi();
   const [progress, setProgress] = useState(0);
@@ -13,7 +16,17 @@ export default function Loader() {
   const [removed, setRemoved] = useState(false);
 
   useEffect(() => {
-    const step = prefersReducedMotion() ? 100 : 4;
+    if (document.documentElement.classList.contains('intro-seen')) {
+      setReady(true);
+      setRemoved(true);
+      return undefined;
+    }
+    try {
+      sessionStorage.setItem(SEEN_KEY, '1');
+    } catch {
+      /* storage unavailable: the intro simply plays again next time */
+    }
+    const step = prefersReducedMotion() ? 100 : 10;
     let value = 0;
     let doneTimer;
     let removeTimer;
@@ -26,9 +39,9 @@ export default function Loader() {
           setHidden(true);
           setReady(true);
           removeTimer = setTimeout(() => setRemoved(true), 900);
-        }, 250);
+        }, 120);
       }
-    }, 70);
+    }, 45);
     return () => {
       clearInterval(timer);
       clearTimeout(doneTimer);

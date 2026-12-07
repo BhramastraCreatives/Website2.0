@@ -22,7 +22,7 @@ export default function Manifesto() {
   return (
     <section id="manifesto" className="section manifesto">
       <div className="container">
-        <div className="eyebrow">Our philosophy</div>
+        <h2 className="visually-hidden">Our philosophy</h2>
         <p ref={textRef} className="manifesto__text">
           {words.map((word, i) => {
             const key = word.replace(/[^a-z]/gi, '').toLowerCase();

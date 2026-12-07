@@ -13,7 +13,7 @@ export default function ContactLink({ className = '', children, style, onNavigat
     requestAnimationFrame(() => scrollToId('contact'));
   };
   return (
-    <a href="#/?section=contact" className={className} style={style} onClick={handleClick}>
+    <a href="#contact" className={className} style={style} onClick={handleClick}>
       {children}
     </a>
   );

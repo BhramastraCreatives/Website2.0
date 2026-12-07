@@ -50,7 +50,7 @@ npm run build        # outputs the production site to dist/
 npm run preview      # check the build on http://localhost:4173
 ```
 
-Upload the **contents** of `dist/` to any static host (Netlify, Vercel, Cloudflare Pages, Hostinger, cPanel, etc.). The site uses hash routing (`/#/pricing`), so no server rewrite rules are needed, and it works from a subfolder.
+Upload the **contents** of `dist/` to any static host (Netlify, Vercel, Cloudflare Pages, Hostinger, cPanel, etc.). Every page is prebuilt as its own HTML file with clean URLs (`/pricing/`), so no server rewrite rules are needed. Serve it from the domain root.
 
 ## Commands
 
@@ -64,7 +64,7 @@ Upload the **contents** of `dist/` to any static host (Netlify, Vercel, Cloudfla
 
 ## Pages
 
-`#/` Home · `#/about` · `#/services` · `#/work` · `#/pricing` · `#/contact` · `#/audit` · `#/checkout` → `#/payment` → `#/upsell` → `#/thanks`
+`/` Home · `/about/` · `/services/` (+ six pages under `/services/…/`) · `/work/` · `/pricing/` · `/contact/` · `/audit/` · `/checkout/` → `/payment/` → `/upsell/` → `/thanks/`
 
 Checkout and payment need a package chosen on Pricing first; upsell and thanks need a completed payment. Visiting them directly sends you back.
 

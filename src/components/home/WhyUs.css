@@ -1,0 +1,98 @@
+.why__head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 80px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+.why__head h2 {
+  font-size: clamp(1.8rem, 5.2vw, 4.6rem);
+}
+.why__head p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--soft);
+  font-size: 1.1rem;
+}
+.why__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.why__item {
+  position: relative;
+  padding: 32px 32px 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+.why__item:not(:nth-child(3n + 1)) {
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+}
+.why__item h3 {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+.why__item p {
+  margin: 0;
+  color: var(--muted);
+}
+/* A coral tick grows along the top rule as each strength reveals */
+.why__item::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.9s var(--ease-out) 0.2s;
+}
+.why__item:not(:nth-child(3n + 1))::before {
+  left: 32px;
+}
+.why__item.is-visible::before {
+  width: 40px;
+}
+@media (max-width: 900px) {
+  .why__head {
+    grid-template-columns: 1fr;
+  }
+  .why__list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .why__item,
+  .why__item:not(:nth-child(3n + 1)) {
+    padding: 28px 24px 30px 0;
+    border-left: 0;
+  }
+  .why__item:nth-child(2n) {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+  .why__item::before,
+  .why__item:not(:nth-child(3n + 1))::before {
+    left: 0;
+  }
+  .why__item:nth-child(2n)::before {
+    left: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .why__list {
+    grid-template-columns: 1fr;
+  }
+  .why__item,
+  .why__item:nth-child(2n),
+  .why__item:not(:nth-child(3n + 1)) {
+    padding: 26px 0 28px;
+    border-left: 0;
+  }
+  .why__item::before,
+  .why__item:nth-child(2n)::before,
+  .why__item:not(:nth-child(3n + 1))::before {
+    left: 0;
+  }
+}

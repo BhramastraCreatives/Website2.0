@@ -3,13 +3,16 @@ import { Link } from 'react-router-dom';
 import PageShell from '../components/PageShell';
 import { AUDIT_GOALS } from '../data/content';
 import { isEmail } from '../utils/validation';
+import { sendEnquiry } from '../utils/enquiry';
+import { SITE } from '../data/site';
 
 const EMPTY = { email: '', link: '', goal: AUDIT_GOALS[0] };
 
 export default function Audit() {
   const [values, setValues] = useState(EMPTY);
   const [error, setError] = useState({ field: '', message: '' });
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(''); // '', 'sent' or 'email'
+  const [sending, setSending] = useState(false);
 
   const update = (e) => setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
 
@@ -18,8 +21,14 @@ export default function Audit() {
     if (!isEmail(values.email)) return setError({ field: 'email', message: 'Enter a valid email address.' });
     if (!values.link.trim()) return setError({ field: 'link', message: 'Enter your website or Instagram link.' });
     setError({ field: '', message: '' });
-    setSent(true);
-    setValues(EMPTY);
+    setSending(true);
+    sendEnquiry('Free marketing audit request', { Email: values.email, Link: values.link, Goal: values.goal })
+      .then((how) => {
+        setSent(how);
+        if (how === 'sent') setValues(EMPTY);
+      })
+      .catch(() => setError({ field: '', message: `We couldn’t send your request. Please email ${SITE.email}.` }))
+      .finally(() => setSending(false));
   };
 
   const invalid = (f) => (error.field === f ? 'true' : undefined);
@@ -27,9 +36,6 @@ export default function Audit() {
   return (
     <PageShell
       id="page-audit"
-      metaTitle="Free marketing audit"
-      metaDescription="Share your website or Instagram and get a short report on what to fix first. 48 hours, free."
-      eyebrow="Free audit"
       title={<>Free marketing <span className="text-accent">audit</span></>}
       lead="Share your website or Instagram and we will send a short report on what to fix first. It takes 48 hours and costs nothing."
     >
@@ -66,12 +72,18 @@ export default function Audit() {
           <div className="form-error" role="alert">
             {error.message}
           </div>
-          <button className="btn" type="submit">
-            Send my free audit
+          <button className="btn" type="submit" disabled={sending} aria-busy={sending || undefined}>
+            {sending ? 'Sending…' : 'Send my free audit'}
           </button>
-          {sent && (
+          {sent === 'sent' && (
             <div className="form-success" role="status">
-              Thanks. Your audit is on its way. Ready to act on it? <Link to="/pricing">See our packages</Link>.
+              Thanks. Your audit is on its way. Ready to act on it? <Link to="/pricing/">See our packages</Link>.
+            </div>
+          )}
+          {sent === 'email' && (
+            <div className="form-success" role="status">
+              Your email app should open with your request ready. Press send and we’ll get your audit started. If nothing
+              opened, email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
             </div>
           )}
         </form>

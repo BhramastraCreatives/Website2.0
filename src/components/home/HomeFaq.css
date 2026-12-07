@@ -1,0 +1,27 @@
+.home-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 40px 80px;
+  align-items: start;
+}
+.home-faq__title {
+  font-size: clamp(1.6rem, 3.8vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 22px;
+}
+.home-faq__text {
+  margin: 0 0 18px;
+  max-width: 52ch;
+  color: var(--soft);
+}
+@media (min-width: 901px) {
+  .home-faq > div:first-child {
+    position: sticky;
+    top: calc(var(--nav-h) + 40px);
+  }
+}
+@media (max-width: 900px) {
+  .home-faq {
+    grid-template-columns: 1fr;
+  }
+}

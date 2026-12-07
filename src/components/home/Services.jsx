@@ -1,29 +1,32 @@
-import { SERVICES } from '../../data/content';
+import { Link } from 'react-router-dom';
+import { SERVICE_LIST, servicePath } from '../../data/services';
 import Reveal from '../Reveal';
+import ServiceCard from '../ServiceCard';
+import Arrow from '../Arrow';
 import './Services.css';
 
 export default function Services() {
   return (
     <section id="services" className="section">
       <div className="container">
-        <div className="eyebrow">01 — Services</div>
         <Reveal className="section-head">
           <h2>
             What we <span className="text-accent">do</span>
           </h2>
           <span className="signature">six ways to strike</span>
         </Reveal>
+        <p className="section-lead">
+          From brand to <Link to={servicePath('social-media-marketing')}>social media marketing</Link>, ads and search.
+        </p>
         <div className="services-grid">
-          {SERVICES.map((s) => (
-            <Reveal as="article" key={s.title} fx="tilt" className="service-card">
-              <div className={`art art--${s.art}`} />
-              <span className="service-card__arrow" aria-hidden="true">
-                ↗
-              </span>
-              <h3>{s.title}</h3>
-              <p>{s.short}</p>
-            </Reveal>
+          {SERVICE_LIST.map((s) => (
+            <ServiceCard key={s.slug} service={s} />
           ))}
+        </div>
+        <div className="services-more">
+          <Link className="text-link" to="/services/">
+            Compare all services <Arrow />
+          </Link>
         </div>
       </div>
     </section>

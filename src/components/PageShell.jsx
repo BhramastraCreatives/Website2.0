@@ -1,14 +1,14 @@
-import { usePageMeta } from '../hooks/usePageMeta';
+import Breadcrumbs from './Breadcrumbs';
 import './PageShell.css';
 
-// Common wrapper for inner pages: background, spacing, eyebrow, title, lead.
-export default function PageShell({ id, eyebrow, title, lead, metaTitle, metaDescription, before, children }) {
-  usePageMeta(metaTitle, metaDescription);
+// Common wrapper for inner pages: background, spacing, breadcrumbs, title, lead.
+// Titles and descriptions for search come from data/seo.js.
+export default function PageShell({ id, title, lead, before, children }) {
   return (
     <main id={id} className="page">
       <div className="container">
         {before}
-        {eyebrow && <div className="eyebrow">{eyebrow}</div>}
+        <Breadcrumbs />
         {title && <h1 className="page__title">{title}</h1>}
         {lead && <p className="page__lead">{lead}</p>}
         {children}

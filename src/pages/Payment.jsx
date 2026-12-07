@@ -16,13 +16,12 @@ export default function Payment() {
   // Demo only: no real payment is taken. Connect Razorpay or Stripe here.
   const handlePay = () => {
     pay();
-    navigate('/upsell');
+    navigate('/upsell/');
   };
 
   return (
     <PageShell
       id="page-payment"
-      metaTitle="Complete your purchase"
       before={<CheckoutSteps current={1} />}
       title={<>Complete your <span className="text-accent">purchase</span></>}
     >
@@ -44,7 +43,7 @@ export default function Payment() {
             Pay {inr(total)}
           </button>
           <p className="note">
-            <Link to="/checkout">← Back to details</Link>
+            <Link to="/checkout/">← Back to details</Link>
           </p>
         </div>
         <aside className="sidebar">

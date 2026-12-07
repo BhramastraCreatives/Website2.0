@@ -100,10 +100,7 @@ function RoasArt() {
         transform="rotate(135 160 110)"
         style={{ strokeDasharray: '.75 1' }}
       />
-      <text x="160" y="116" textAnchor="middle" fontFamily="Syncopate,sans-serif" fontWeight="700" fontSize="30" fill="#eef1ff">
-        3.5x
-      </text>
-      <text x="160" y="140" textAnchor="middle" fontFamily="Space Grotesk,sans-serif" fontSize="11" letterSpacing="3" fill="#8e96b8">
+      <text x="160" y="120" textAnchor="middle" fontFamily="Syncopate,sans-serif" fontWeight="700" fontSize="24" fill="#eef1ff">
         ROAS
       </text>
     </svg>
@@ -111,9 +108,9 @@ function RoasArt() {
 }
 
 const ITEMS = [
-  { Art: WebsiteArt, title: 'Websites that convert', text: 'Fast, premium pages designed around one goal: turning visitors into enquiries.' },
-  { Art: ReelArt, title: 'Reels that travel', text: 'Scroll-stopping short video, scripted, shot and edited for the feed.' },
-  { Art: RoasArt, title: 'Ads that pay back', text: 'Meta and Google campaigns tracked to the number that matters: return on spend.' },
+  { Art: WebsiteArt, title: 'Websites that convert', text: 'Fast pages built to win enquiries.' },
+  { Art: ReelArt, title: 'Reels that travel', text: 'Short video made for the feed.' },
+  { Art: RoasArt, title: 'Ads that pay back', text: 'Campaigns tracked to return on spend.' },
 ];
 
 export default function Showcase() {
@@ -121,12 +118,9 @@ export default function Showcase() {
     <section id="show" className="section">
       <div className="container">
         <Reveal className="section-head">
-          <div>
-            <div className="eyebrow">Craft in action</div>
-            <h2>
-              Built to <span className="text-accent">perform</span>
-            </h2>
-          </div>
+          <h2>
+            Built to <span className="text-accent">perform</span>
+          </h2>
           <span className="signature">design that works</span>
         </Reveal>
         <div className="showcase-grid">

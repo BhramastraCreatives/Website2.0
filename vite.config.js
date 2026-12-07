@@ -1,13 +1,19 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// base: './' makes the production build work from any folder or static host.
-// The app uses hash routing, so no server rewrite rules are needed.
+// The site uses clean URLs (/services/seo-growth-marketing/) and every page is
+// prerendered into its own folder by scripts/prerender.mjs, so assets are
+// referenced from the domain root.
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react()],
   build: {
     target: 'es2020',
-    cssCodeSplit: true,
+    // One stylesheet for the whole site (about 10 KB gzipped). Prerendered
+    // pages then paint fully styled before any page script loads, instead of
+    // jumping when a lazy page's CSS arrives.
+    cssCodeSplit: false,
+    // Lets the prerender add <link rel="modulepreload"> for each page's script.
+    manifest: true,
   },
 });

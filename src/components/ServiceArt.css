@@ -1,0 +1,80 @@
+/* Slow, ambient motion for the service illustrations. Everything starts from
+   its final, readable state so a still frame (or reduced motion) loses nothing. */
+.service-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.service-art .sa-spin {
+  animation: spin 80s linear infinite;
+}
+.service-art .sa-rise rect {
+  animation: sa-rise 4s var(--ease-out) infinite alternate;
+}
+@keyframes sa-rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+.service-art .sa-tile {
+  animation: sa-tile 5.4s ease-in-out infinite;
+}
+@keyframes sa-tile {
+  0%, 70%, 100% { opacity: 1; }
+  80% { opacity: 0.55; }
+}
+.service-art .sa-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa-pulse 2.6s ease-in-out infinite;
+}
+@keyframes sa-pulse {
+  50% { transform: scale(1.3); }
+}
+.service-art .sa-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: sa-bar 6s var(--ease-out) infinite;
+}
+@keyframes sa-bar {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.82); }
+}
+.service-art .sa-draw {
+  stroke-dasharray: 1;
+  animation: sa-draw 7s var(--ease-out) infinite;
+}
+@keyframes sa-draw {
+  0% { stroke-dashoffset: 1; }
+  40%, 100% { stroke-dashoffset: 0; }
+}
+.service-art .sa-scan {
+  animation: sa-scan 6s linear infinite;
+}
+@keyframes sa-scan {
+  from { transform: translateX(0); }
+  to { transform: translateX(280px); }
+}
+.service-art .sa-float {
+  animation: sa-float 6s ease-in-out infinite alternate;
+}
+.service-art .sa-float--2 {
+  animation-delay: -2s;
+}
+.service-art .sa-float--3 {
+  animation-delay: -4s;
+}
+@keyframes sa-float {
+  to { transform: translateY(-8px); }
+}
+.service-art .sa-drift {
+  animation: sa-drift 8s ease-in-out infinite alternate;
+}
+@keyframes sa-drift {
+  to { transform: translate(22px, -10px); }
+}
+
+/* Small versions on cards stay still: motion is reserved for the page hero */
+.service-art--still * {
+  animation: none !important;
+}

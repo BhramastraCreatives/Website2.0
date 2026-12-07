@@ -28,3 +28,8 @@
   color: var(--muted);
   letter-spacing: 0.2em;
 }
+
+/* Already played this session (class set by the inline script in index.html) */
+.intro-seen .loader {
+  display: none;
+}

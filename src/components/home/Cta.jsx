@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useFinePointer } from '../../hooks/useReducedMotion';
 import { scrollToId } from '../../utils/scroll';
 import Particles from '../Particles';
@@ -28,6 +29,9 @@ export default function Cta() {
         <br />
         <span className="text-outline">light it up?</span>
       </h2>
+      <p className="cta__text">
+        Tell us your goals, or start with a <Link to="/audit/">free audit</Link>.
+      </p>
       <button ref={button} type="button" className="cta__button" onClick={() => scrollToId('contact')}>
         Let’s talk
       </button>

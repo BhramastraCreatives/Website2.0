@@ -22,3 +22,25 @@
     height: 320px;
   }
 }
+
+.work-next {
+  margin-top: 90px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
+  max-width: 720px;
+}
+.work-next h2 {
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  margin-bottom: 16px;
+}
+.work-next p {
+  margin: 0 0 28px;
+  color: var(--soft);
+  font-size: 1.08rem;
+}
+.work-next p a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}

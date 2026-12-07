@@ -7,9 +7,6 @@ export default function Contact() {
   return (
     <PageShell
       id="page-contact"
-      metaTitle="Contact"
-      metaDescription="Tell us what you want to achieve. We reply within one working day."
-      eyebrow="Get in touch"
       title={<>Let’s <span className="text-accent">talk</span></>}
       lead="Tell us what you want to achieve. We reply within one working day."
     >

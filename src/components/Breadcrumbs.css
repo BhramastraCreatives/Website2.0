@@ -1,0 +1,33 @@
+.crumbs {
+  margin-bottom: 26px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crumbs li + li::before {
+  content: '/';
+  margin: 0 10px;
+  color: var(--line-strong);
+}
+.crumbs a {
+  color: var(--soft);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.crumbs a:hover {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+}
+.crumbs [aria-current] {
+  color: var(--gold);
+}

@@ -17,7 +17,9 @@ npm run preview    # preview the production build at http://localhost:4173
 
 ### Deploying
 
-Run `npm run build` and upload the contents of `dist/` to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages, Hostinger, cPanel and so on). The app uses hash routing (`/#/pricing`), so the host needs **no server rewrite rules**. The build also works from a subfolder.
+Pushing to `main` deploys to GitHub Pages (see `.github/workflows/deploy.yml`). To host elsewhere, run `npm run build` and upload the contents of `dist/` to any static host.
+
+The site uses clean URLs (`/services/social-media-marketing/`). `npm run build` runs three steps: the client build, a server build of the same app, and `scripts/prerender.mjs`, which writes a complete HTML file for every public page (`dist/about/index.html`, `dist/services/<slug>/index.html`, …) with its own title, description, canonical URL, social tags and JSON-LD. It also writes `404.html`, `sitemap.xml` and `robots.txt`. The site must be served from the domain root, and any static host that serves `folder/index.html` for `/folder/` works with no rewrite rules.
 
 ---
 
@@ -63,26 +65,37 @@ You can make most changes without touching any component:
 
 ## Pages and addresses
 
-| Page | Address | Old address (still works) |
-|---|---|---|
-| Home | `#/` | `#hero` |
-| About | `#/about` | `#page-about` |
-| Services | `#/services` | `#page-services` |
-| Work | `#/work` | `#page-work` |
-| Pricing | `#/pricing` | `#page-pricing` |
-| Contact | `#/contact` | `#page-contact` |
-| Free audit | `#/audit` | `#page-audit` |
-| Checkout → Payment → Upsell → Thank you | `#/checkout`, `#/payment`, `#/upsell`, `#/thanks` | `#page-checkout`, … |
-| Home section (for example Services) | `#/?section=services` | `#services` |
+| Page | Address |
+|---|---|
+| Home | `/` |
+| About | `/about/` |
+| Services (hub) | `/services/` |
+| Brand Identity & Strategy | `/services/brand-identity-strategy/` |
+| Social Media Management | `/services/social-media-marketing/` |
+| Performance Marketing | `/services/performance-marketing/` |
+| Video, Reels & Content | `/services/video-production-reels/` |
+| Website Design & Development | `/services/website-design-development/` |
+| SEO & Growth Marketing | `/services/seo-growth-marketing/` |
+| Work | `/work/` |
+| Pricing | `/pricing/` |
+| Contact | `/contact/` |
+| Free audit | `/audit/` |
+| Checkout → Payment → Upsell → Thank you | `/checkout/`, `/payment/`, `/upsell/`, `/thanks/` (not indexed) |
 
-The app converts old links, bookmarks and shared URLs automatically, both on page load and while it is running.
+Old links from earlier versions (`#/pricing`, `#page-pricing`) are redirected to the clean address when the page loads.
+
+### SEO
+
+- `src/data/seo.js` holds every page's title, description and structured data, plus the keyword map (one primary search intent per page). Service page copy and keywords live in `src/data/services.js`.
+- To add a service, add an entry to `SERVICE_LIST` in `services.js`; its page, card, footer link, sitemap entry and form option follow automatically. Generate its social image as `public/og/<slug>.png` (1200 × 630).
+- Submit `https://www.bhramastracreatives.com/sitemap.xml` in Google Search Console after deploying.
 
 ---
 
 ## Summary of architectural changes
 
 - **One 500-line file → about 90 small modules.** Each section, page and widget is its own component. Content lives in `src/data/`, not in the markup.
-- **Real routing.** The hand-written show/hide router became React Router (`HashRouter`) with nested routes, a shared layout and a fallback for unknown addresses. Funnel guards are a `<RequireFunnel>` component, using the same rules as before: checkout and payment need a package, and the upsell and thank-you pages need a completed payment.
+- **Real routing.** The hand-written show/hide router became React Router (now `BrowserRouter` with clean, prerendered URLs) with nested routes, a shared layout and a fallback for unknown addresses. Funnel guards are a `<RequireFunnel>` component, using the same rules as before: checkout and payment need a package, and the upsell and thank-you pages need a completed payment.
 - **State instead of DOM strings.** Checkout values, the order summary, form errors and chat messages are React state. There is no more `innerHTML` templating.
 - **Clean CSS.** The original stylesheet redefined many rules three or four times (`.a1`–`.a6`, `.hv`, `.b1`, `.btn`, several duplicate media queries). Each rule is now written once with its final value, in design tokens plus per-component files with readable class names (`.service-card` instead of `.sv`, `.project-card` instead of `.pc`).
 - **Reusable hooks.** One hook each for scroll handlers (throttled to one per frame), reveal-on-scroll, the card tilt and spotlight, page titles, and media queries.
@@ -121,7 +134,7 @@ The app converts old links, bookmarks and shared URLs automatically, both on pag
 
 1. **Placeholder phone number.** `+91 00000 00000` came from the original site. Replace it in `src/data/site.js`.
 2. **Social links have no URLs.** They were `href="#"` in the original. Add the real profile URLs in `src/data/site.js`. Until then they are shown but marked unavailable.
-3. **Forms don’t send anywhere yet** (same as the original): the enquiry, audit and checkout forms validate and show a success message, but nothing is emailed or saved. Connect them to your form service, CRM or email tool in each form’s `handleSubmit`.
+3. **Forms send by email for now.** The enquiry and audit forms open the visitor’s email app with the message filled in and addressed to the studio. To receive submissions directly instead, set `VITE_FORM_ENDPOINT` (see `.env.example`) to a form service such as Formspree or Web3Forms. The checkout form still doesn’t send anywhere.
 4. **Payment is a demo**, as the original page says. Connect Razorpay or Stripe in `src/pages/Payment.jsx`.
 5. **Lily (the AI chat) only answers inside Claude.** The original used `window.claude`, which exists only when the page is opened in Claude. On a normal website, Lily shows the same friendly fallback message as before. To make her answer on your live site, set `VITE_CHAT_ENDPOINT` (see `.env.example`) to a small server endpoint that calls an AI API. The front-end support for this is already built in.
 6. **The ₹ symbol** isn’t in the Space Grotesk font, so the browser draws it from a system font, just as on the original site.

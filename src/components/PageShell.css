@@ -7,10 +7,12 @@
 }
 .page--loading {
   animation: none;
+  min-height: 100vh; /* holds the footer below the fold while a page loads, so nothing jumps */
 }
 .page__title {
-  font-size: clamp(1.7rem, 6vw, 4.8rem);
+  font-size: clamp(1.7rem, 5.4vw, 4.4rem);
   margin-bottom: 26px;
+  text-wrap: balance;
 }
 .page__lead {
   font-size: 1.25rem;
@@ -102,4 +104,24 @@
 }
 .thanks__summary {
   max-width: 420px;
+}
+
+.not-found__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.not-found__links a {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+  transition: color 0.2s, border-color 0.2s;
+}
+.not-found__links a:hover {
+  color: var(--text);
+  border-color: var(--accent);
 }

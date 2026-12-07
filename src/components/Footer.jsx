@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SITE } from '../data/site';
-import { SERVICE_SHORT_NAMES } from '../data/content';
+import { SERVICE_LIST, servicePath } from '../data/services';
 import Logo from './Logo';
 import ContactForm from './ContactForm';
 import SocialLinks from './SocialLinks';
@@ -8,12 +8,12 @@ import './Footer.css';
 
 const EXPLORE = [
   { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Work', to: '/work' },
+  { label: 'About', to: '/about/' },
+  { label: 'Services', to: '/services/' },
+  { label: 'Work', to: '/work/' },
+  { label: 'Pricing', to: '/pricing/' },
+  { label: 'Free audit', to: '/audit/' },
 ];
-
-const FOOTER_SERVICE_LABELS = SERVICE_SHORT_NAMES.map((s) => (s === 'Website' ? 'Web Design' : s));
 
 export default function Footer() {
   const backToTop = (e) => {
@@ -39,7 +39,7 @@ export default function Footer() {
         <div className="footer__links">
           <div className="footer__brand">
             <Logo />
-            <p>A premium creative marketing agency. {SITE.tagline}</p>
+            <p>A digital marketing agency in India.</p>
           </div>
           <div>
             <h4>Explore</h4>
@@ -51,9 +51,9 @@ export default function Footer() {
           </div>
           <div>
             <h4>Services</h4>
-            {FOOTER_SERVICE_LABELS.map((label) => (
-              <Link key={label} to="/?section=services">
-                {label}
+            {SERVICE_LIST.map((s) => (
+              <Link key={s.slug} to={servicePath(s.slug)}>
+                {s.title}
               </Link>
             ))}
           </div>
@@ -74,7 +74,7 @@ export default function Footer() {
         <span>
           © {SITE.year} {SITE.name}. All rights reserved.
         </span>
-        <a href="#/" onClick={backToTop}>
+        <a href="#top" onClick={backToTop}>
           Back to top ↑
         </a>
       </div>

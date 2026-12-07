@@ -10,13 +10,12 @@ export default function Upsell() {
 
   const accept = () => {
     acceptUpsell();
-    navigate('/thanks');
+    navigate('/thanks/');
   };
 
   return (
     <PageShell
       id="page-upsell"
-      metaTitle="Add a reel pack"
       before={<span className="signature">Order placed. One more thing</span>}
       title={<>Add a <span className="text-accent">reel pack</span></>}
       lead={`Get 10 scroll-stopping reels, scripted, shot and edited, for ${inr(UPSELL.price)} instead of ${inr(UPSELL.wasPrice)}. This price is only available right now.`}
@@ -25,7 +24,7 @@ export default function Upsell() {
         <button className="btn" type="button" onClick={accept}>
           Yes, add it for {inr(UPSELL.price)}
         </button>
-        <button className="btn btn--ghost" type="button" onClick={() => navigate('/thanks')}>
+        <button className="btn btn--ghost" type="button" onClick={() => navigate('/thanks/')}>
           No thanks
         </button>
       </div>

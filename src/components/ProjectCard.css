@@ -35,6 +35,28 @@
   position: relative;
   z-index: 2;
 }
+/* Client logo on a white plate (logos arrive on white, so the plate keeps them seamless) */
+.project-card > .project-card__logo {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  z-index: 2;
+  width: min(56%, 250px);
+  padding: 14px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+.project-card:hover > .project-card__logo {
+  transform: translateX(-50%) translateY(-6px);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+}
+.project-card__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .project-card small {
   color: var(--gold);
   font-size: 0.8rem;
@@ -42,6 +64,35 @@
 .project-card h3 {
   font-size: 1.15rem;
   margin: 4px 0 10px;
+}
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.project-card__link .arrow {
+  color: var(--gold);
+  transition: transform 0.3s var(--ease-out);
+}
+.project-card:hover .project-card__link .arrow {
+  transform: translate(3px, -3px);
+}
+/* The link covers the whole card */
+.project-card__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.project-card > h3:not(.art) {
+  position: static; /* so the link's overlay spans the card, not just the heading */
+}
+.project-card__link:focus-visible {
+  outline: none;
+}
+.project-card:has(.project-card__link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .project-card__result {
   font: 700 1.5rem var(--font-head);

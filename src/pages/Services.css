@@ -1,24 +1,39 @@
-.service-row {
+.services-hub__together,
+.services-hub__faq {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 24px;
-  margin-bottom: 14px;
-  transition: border-color 0.3s;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px 64px;
+  margin-top: 110px;
+  padding-top: 64px;
+  border-top: 1px solid var(--line);
 }
-.service-row:hover {
-  border-color: var(--accent);
+.services-hub__together h2,
+.services-hub__faq h2 {
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  line-height: 1.2;
 }
-.service-row h3 {
-  font-size: 1.1rem;
-  margin: 0;
+.services-hub__together p {
+  margin: 0 0 28px;
+  max-width: 62ch;
+  color: var(--soft);
+  font-size: 1.08rem;
 }
-.service-row p {
-  margin: 0;
-  color: var(--muted);
+.services-hub__together p a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
 }
-@media (max-width: 900px) {
-  .service-row {
+.services-hub__together .button-row {
+  grid-column: 2;
+}
+@media (max-width: 820px) {
+  .services-hub__together,
+  .services-hub__faq {
     grid-template-columns: 1fr;
-    gap: 10px;
+    margin-top: 80px;
+  }
+  .services-hub__together .button-row {
+    grid-column: auto;
   }
 }
